@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Instalação de Ar Condicionado | U.T.I Ar Condicionado</title>
+  <meta name="description" content="Instalação, manutenção e recarga de ar condicionado. Atendimento rápido via WhatsApp.">
+  <meta name="keywords" content="ar condicionado, instalação, manutenção, recarga de gás, técnico ar condicionado">
+  <meta name="author" content="U.T.I Ar Condicionado">
+
+  <!-- Cor do navegador -->
+  <meta name="theme-color" content="#004aad">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      margin: 0;
+    }
+
+    header {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background: #25D366;
+      color: white;
+      border: none;
+      font-size: 18px;
+    }
+
+    .servicos {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .servicos label {
+      display: block;
+      margin: 8px 0;
+    }
+
+    .pix-box {
+      margin-top:20px;
+      padding:15px;
+      background:#f1f5ff;
+      border-radius:10px;
+      border:1px solid #ccc;
+      text-align:center;
+    }
+
+    footer {
+      text-align:center;
+      font-size:12px;
+      color:#666;
+      margin:15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>U.T.I Ar Condicionado</h1>
+  <p>Instalação e manutenção</p>
+</header>
+
+<div class="container">
+
+  <h2>Agendamento rápido</h2>
+
+  <form onsubmit="enviarWhatsApp(event)">
+
+    <input type="text" id="nome" placeholder="Seu nome" required>
+    <input type="tel" id="telefone" placeholder="Seu telefone" required>
+    <input type="text" id="endereco" placeholder="Seu endereço" required>
+
+    <div class="servicos">
+      <label><input type="checkbox" value="Instalação 9 mil Btus - R$ 600,00"> 9 mil Btus</label>
+      <label><input type="checkbox" value="Instalação 12 mil Btus - R$ 650,00"> 12 mil Btus</label>
+      <label><input type="checkbox" value="Instalação 18 mil Btus - R$ 680,00"> 18 mil Btus</label>
+      <label><input type="checkbox" value="Manutenção 9-12 mil - R$ 200,00"> Manutenção 9-12</label>
+      <label><input type="checkbox" value="Manutenção 18 mil - R$ 250,00"> Manutenção 18</label>
+      <label><input type="checkbox" value="Recarga de Gás - R$ 250,00"> Recarga de gás</label>
+    </div>
+
+    <input type="number" id="metros" placeholder="Metros de tubulação">
+
+    <select id="dia" required>
+      <option value="">Escolha o dia</option>
+      <option>Segunda</option>
+      <option>Terça</option>
+      <option>Quarta</option>
+      <option>Quinta</option>
+      <option>Sexta</option>
+    </select>
+
+    <select id="horario" required>
+      <option value="">Horário</option>
+      <option>Manhã</option>
+      <option>Tarde</option>
+    </select>
+
+    <button type="submit">📲 Enviar no WhatsApp</button>
+
+  </form>
+
+  <div class="pix-box">
+    <h3>💳 Pagamento via PIX</h3>
+    <p><strong>Banco:</strong> Caixa</p>
+    <p><strong>Nome:</strong> Aristarcho Da Costa Cabral Neto</p>
+    <p><strong>Chave PIX:</strong> 031.934.284.00</p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 U.T.I Ar Condicionado - Todos os direitos reservados
+</footer>
+
+<script>
+const numeroWhatsApp = "5581999981828";
+const valorMetro912 = 100;
+const valorMetro18 = 120;
+
+function getServicos() {
+  const checks = document.querySelectorAll(".servicos input:checked");
+
+  let lista = [];
+  let total = 0;
+  let tipoBTU = "912";
+
+  checks.forEach(c => {
+    const texto = c.value;
+    lista.push("• " + texto);
+
+    if (texto.includes("18")) tipoBTU = "18";
+
+    const match = texto.match(/R\\$\\s*([\\d.,]+)/);
+    if (match) {
+      let valor = match[1].replace(/\\./g, "").replace(",", ".");
+      total += parseFloat(valor);
+    }
+  });
+
+  return { lista, total, tipoBTU };
+}
+
+function enviarWhatsApp(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById("nome").value;
+  const telefone = document.getElementById("telefone").value;
+  const endereco = document.getElementById("endereco").value;
+  const metros = parseFloat(document.getElementById("metros").value || 0);
+  const dia = document.getElementById("dia").value;
+  const horario = document.getElementById("horario").value;
+
+  const { lista, total, tipoBTU } = getServicos();
+
+  let valorMetro = tipoBTU === "18" ? valorMetro18 : valorMetro912;
+  let extra = metros > 3 ? (metros - 3) * valorMetro : 0;
+
+  const mensagem =
+`🔧 U.T.I Ar Condicionado
+👤 ${nome}
+📞 ${telefone}
+🏠 ${endereco}
+
+${lista.join("\\n")}
+
+💰 Total: R$ ${(total + extra).toFixed(2)}
+📅 ${dia} - ${horario}`;
+
+  const url = `https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${encodeURIComponent(mensagem)}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
